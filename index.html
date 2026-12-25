@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<html xml:lang="fr" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>Joyeux Anniversaire Nour El Houda !</title>     
+    <title>Joyeux Anniversaire Nour El Houda ✨</title>
     <link type="text/css" rel="stylesheet" href="file/default.css">
     <script type="text/javascript" src="file/jquery.min.js"></script>
     <script type="text/javascript" src="file/jscex.min.js"></script>
@@ -13,8 +13,85 @@
     <script type="text/javascript" src="file/jscex-async-powerpack.min.js"></script>
     <script type="text/javascript" src="file/function.js" charset="utf-8"></script>
     <script type="text/javascript" src="file/love.js" charset="utf-8"></script>
+
+    <style>
+        body {
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            color: #fff8e7;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Georgia', serif;
+        }
+
+        /* Ciel étoilé en arrière-plan */
+        #night-sky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        #main {
+            position: relative;
+            z-index: 1;
+        }
+
+        #wrap {
+            margin-top: 25px;
+        }
+
+        /* Carte effet verre sombre & bordure dorée */
+        #text {
+            background: rgba(15, 20, 35, 0.72);
+            border: 1px solid rgba(255, 215, 100, 0.45);
+            border-radius: 18px;
+            padding: 24px 28px;
+            box-shadow: 0 0 30px rgba(255, 215, 100, 0.15), 0 8px 32px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            color: #fff6dc;
+        }
+
+        #code .say {
+            color: #fff6dc;
+            text-shadow: 0 0 8px rgba(255, 215, 100, 0.25);
+        }
+
+        #clock-box {
+            color: #e6c97a;
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+        }
+
+        #clock-box #clock {
+            color: #ffd700;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Petit rappel discret pour cliquer */
+        #hint {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 13px;
+            color: rgba(255, 223, 130, 0.75);
+            letter-spacing: 0.5px;
+            z-index: 2;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+    </style>
 </head>
 <body>
+    <canvas id="night-sky"></canvas>
+    <div id="hint">Clique sur l'étoile dorée pour lancer la surprise ✨</div>
+
     <div id="main">
         <audio autoplay="autoplay" id="myAudio">
             <source src="aud.mp3" type="audio/mp3" />
@@ -32,34 +109,121 @@
                 </div>
             </div>
             <div id="clock-box">
-                <span id="clock">Nour El Houda ✨</span> 
+                <span id="clock">Nour El Houda ✨</span>
             </div>
             <canvas id="canvas" width="1100" height="680"></canvas>
         </div>
     </div>
+
+    <!-- Animation du ciel étoilé + étoiles filantes -->
+    <script>
+    (function() {
+        var c = document.getElementById('night-sky');
+        var ctx = c.getContext('2d');
+
+        function resize() {
+            c.width = window.innerWidth;
+            c.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        // Étoiles scintillantes
+        var stars = [];
+        for (var i = 0; i < 120; i++) {
+            stars.push({
+                x: Math.random() * c.width,
+                y: Math.random() * c.height,
+                r: Math.random() * 1.9 + 0.4,
+                alpha: Math.random(),
+                speed: (Math.random() * 0.018 + 0.004) * (Math.random() > 0.5 ? 1 : -1),
+                gold: Math.random() > 0.35
+            });
+        }
+
+        // Étoiles filantes
+        var shootingStars = [];
+        function spawnShootingStar() {
+            shootingStars.push({
+                x: Math.random() * c.width * 0.7,
+                y: Math.random() * c.height * 0.35,
+                len: Math.random() * 90 + 60,
+                speed: Math.random() * 8 + 7,
+                opacity: 1
+            });
+        }
+        setInterval(spawnShootingStar, 3200);
+
+        function draw() {
+            ctx.clearRect(0, 0, c.width, c.height);
+
+            // Dessin des étoiles fixes scintillantes
+            for (var i = 0; i < stars.length; i++) {
+                var s = stars[i];
+                s.alpha += s.speed;
+                if (s.alpha >= 1 || s.alpha <= 0.15) s.speed = -s.speed;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = s.gold
+                    ? "rgba(255, 220, 120, " + s.alpha + ")"
+                    : "rgba(255, 255, 255, " + s.alpha + ")";
+                ctx.fill();
+            }
+
+            // Dessin des étoiles filantes
+            for (var j = shootingStars.length - 1; j >= 0; j--) {
+                var st = shootingStars[j];
+                var grad = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.45);
+                grad.addColorStop(0, "rgba(255, 230, 150, " + st.opacity + ")");
+                grad.addColorStop(1, "rgba(255, 230, 150, 0)");
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(st.x, st.y);
+                ctx.lineTo(st.x - st.len, st.y - st.len * 0.45);
+                ctx.stroke();
+
+                st.x += st.speed;
+                st.y += st.speed * 0.45;
+                st.opacity -= 0.018;
+                if (st.opacity <= 0) shootingStars.splice(j, 1);
+            }
+
+            requestAnimationFrame(draw);
+        }
+        draw();
+    })();
+    </script>
+
+    <!-- Animation principale de l'arbre -->
     <script>
     (function(){
         var canvas = $('#canvas');
         if (!canvas[0].getContext) { return; }
         var width = canvas.width();
-        var height = canvas.height();        
+        var height = canvas.height();
         canvas.attr("width", width);
         canvas.attr("height", height);
+
         var opts = {
-            seed: { x: width / 2 - 20, color: "rgb(190, 26, 37)", scale: 2 },
+            seed: { x: width / 2 - 20, color: "rgb(255, 215, 0)", scale: 2 },
             branch: [[535, 680, 570, 250, 500, 200, 30, 100, [[540, 500, 455, 417, 340, 400, 13, 100, [[450, 435, 434, 430, 394, 395, 2, 40]]],[550, 445, 600, 356, 680, 345, 12, 100, [[578, 400, 648, 409, 661, 426, 3, 80]]],[539, 281, 537, 248, 534, 217, 3, 40],[546, 397, 413, 247, 328, 244, 9, 80, [[427, 286, 383, 253, 371, 205, 2, 40],[498, 345, 435, 315, 395, 330, 4, 60]]],[546, 357, 608, 252, 678, 221, 6, 100, [[590, 293, 646, 277, 648, 271, 2, 80]]]]]],
-            bloom: { num: 700, width: 1080, height: 650 },
+            bloom: { num: 900, width: 1080, height: 650 },
             footer: { width: 1200, height: 5, speed: 10 }
-        }
+        };
+
         var tree = new Tree(canvas[0], width, height, opts);
         var seed = tree.seed;
         var hold = 1;
+
         canvas.click(function(e) {
-            document.getElementById("myAudio").play();
+            var audio = document.getElementById("myAudio");
+            if (audio) audio.play().catch(function(){});
             var offset = canvas.offset(), x, y;
             x = e.pageX - offset.left; y = e.pageY - offset.top;
             if (seed.hover(x, y)) {
-                hold = 0; 
+                hold = 0;
+                $('#hint').css('opacity', '0');
                 canvas.unbind("click").unbind("mousemove").removeClass('hand');
             }
         }).mousemove(function(e) {
@@ -67,6 +231,7 @@
             x = e.pageX - offset.left; y = e.pageY - offset.top;
             canvas.toggleClass('hand', seed.hover(x, y));
         });
+
         var runAsync = eval(Jscex.compile("async", function () {
             $await(seedAnimate());
             $await(growAnimate());
@@ -92,7 +257,7 @@
             tree.footer.draw();
             tree.snapshot("p2", 500, 0, 610, 680);
             canvas.parent().css("background", "url(" + tree.toDataURL('image/png') + ")");
-            canvas.css("background", "#ffe");
+            canvas.css("background", "rgba(255, 220, 120, 0.08)");
             $await(Jscex.Async.sleep(300));
             canvas.css("background", "none");
         }));
